@@ -1,11 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactElement } from "react";
 
-/**
- * Shared icon set: one consistent stroke style, colored via currentColor
- * (docs/design/empty-and-error-states.md asks for a single icon style app-wide).
- * All icons are decorative (aria-hidden); interactive consumers must carry
- * their own accessible label.
- */
+/** Decorative icons. The control that uses one supplies the accessible name. */
 type IconProps = ComponentPropsWithoutRef<"svg">;
 
 function baseProps(props: IconProps): IconProps {
@@ -21,17 +16,6 @@ function baseProps(props: IconProps): IconProps {
   };
 }
 
-/** Compass — "you are lost" (404 / not found). */
-export function CompassIcon(props: IconProps): ReactElement {
-  return (
-    <svg {...baseProps(props)}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m15.5 8.5-2 5-5 2 2-5z" />
-    </svg>
-  );
-}
-
-/** Alert triangle — something failed (error boundary, failed requests). */
 export function AlertTriangleIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -42,7 +26,6 @@ export function AlertTriangleIcon(props: IconProps): ReactElement {
   );
 }
 
-/** User — account / sign in. */
 export function UserIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -52,7 +35,6 @@ export function UserIcon(props: IconProps): ReactElement {
   );
 }
 
-/** Magnifying glass — site search. */
 export function SearchIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -62,7 +44,6 @@ export function SearchIcon(props: IconProps): ReactElement {
   );
 }
 
-/** Shopping cart — basket. */
 export function CartIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -73,7 +54,7 @@ export function CartIcon(props: IconProps): ReactElement {
   );
 }
 
-/** Thin chevron for carousels. No disc — the hover glow lives on `.line-arrow`. */
+/** No disc — the hover glow lives on `.line-arrow`. */
 export function LineChevron({ direction }: { readonly direction: "prev" | "next" }): ReactElement {
   const path = direction === "prev" ? "M14.5 6.5 8.5 12l6 5.5" : "M9.5 6.5 15.5 12l-6 5.5";
   return (
@@ -83,7 +64,6 @@ export function LineChevron({ direction }: { readonly direction: "prev" | "next"
   );
 }
 
-/** Chevron down — disclosure / categories. */
 export function ChevronDownIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -92,7 +72,6 @@ export function ChevronDownIcon(props: IconProps): ReactElement {
   );
 }
 
-/** Instagram — social profile. */
 export function InstagramIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -103,7 +82,6 @@ export function InstagramIcon(props: IconProps): ReactElement {
   );
 }
 
-/** TikTok — social profile. */
 export function TikTokIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -113,7 +91,6 @@ export function TikTokIcon(props: IconProps): ReactElement {
   );
 }
 
-/** Moon — dark theme is on. */
 export function MoonIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -122,7 +99,6 @@ export function MoonIcon(props: IconProps): ReactElement {
   );
 }
 
-/** Sun — light theme is on. */
 export function SunIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>
@@ -132,7 +108,6 @@ export function SunIcon(props: IconProps): ReactElement {
   );
 }
 
-/** Map pin — delivery location. */
 export function MapPinIcon(props: IconProps): ReactElement {
   return (
     <svg {...baseProps(props)}>

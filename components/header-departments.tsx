@@ -118,7 +118,6 @@ function HeaderCategories({
   );
 }
 
-/** Slim second row under the search: Categorías, then department shortcuts, centered. */
 export function HeaderDepartments({
   isHidden = false,
   categories,

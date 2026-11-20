@@ -3,7 +3,6 @@ import type { ReactElement } from "react";
 import { FOOTER_HEADING_CLASSES, FOOTER_LINK_CLASSES } from "@/components/footer-styles";
 import { SUCURSALES } from "@/lib/sucursales";
 
-/** Store names. Each link opens the location in Google Maps. */
 export function FooterSucursales(): ReactElement {
   return (
     <nav id="sucursales" aria-label="Sucursales" className="lg:justify-self-end">

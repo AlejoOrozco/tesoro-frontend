@@ -1,0 +1,145 @@
+/*
+ * Glass as a card texture: a translucent fill of the page's own tone plus
+ * backdrop-filter, which blurs whatever is painted behind the card (the
+ * pinned diamond) — not the card's content. Light: frosted near-white.
+ * Dark: the header recipe — 86% of a lighter navy, plus the same 14px blur.
+ * The gold rim is the edge; the inset hairline is the top highlight. Hover lifts.
+ */
+.card-lit {
+  --card-fill: var(--surface);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card-fill) 84%, transparent) 0%,
+    color-mix(in srgb, var(--card-fill) 74%, transparent) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 60%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 12px 28px -12px rgb(0 0 0 / 0.22);
+  -webkit-backdrop-filter: blur(var(--auth-blur));
+  backdrop-filter: blur(var(--auth-blur));
+  transition: box-shadow 160ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Same glass as `.header-bar`: 86% fill plus blur. Hue is the lighter card navy. */
+[data-theme="dark"] .card-lit {
+  --card-fill: var(--card-field);
+  background: color-mix(in srgb, var(--card-field) 86%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 14%, transparent),
+    0 18px 40px var(--auth-shadow);
+  -webkit-backdrop-filter: blur(var(--auth-blur));
+  backdrop-filter: blur(var(--auth-blur));
+}
+
+.card-lit:hover {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 70%, transparent),
+    0 2px 4px rgb(0 0 0 / 0.1),
+    0 16px 32px -12px rgb(0 0 0 / 0.28);
+}
+
+.card-lift {
+  transition: transform 160ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.card-lit.card-lift {
+  transition:
+    box-shadow 160ms cubic-bezier(0.65, 0, 0.35, 1),
+    transform 160ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .card-lit:hover {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent),
+    0 22px 48px var(--auth-shadow);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .card-lit {
+    --card-fill: var(--card-field);
+    background: color-mix(in srgb, var(--card-field) 86%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 14%, transparent),
+      0 18px 40px var(--auth-shadow);
+    -webkit-backdrop-filter: blur(var(--auth-blur));
+    backdrop-filter: blur(var(--auth-blur));
+  }
+
+  :root:not([data-theme]) .card-lit:hover {
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 20%, transparent),
+      0 22px 48px var(--auth-shadow);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card-lit {
+    background-color: var(--surface);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  [data-theme="dark"] .card-lit {
+    background: var(--card-field);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-reduced-transparency: reduce) {
+  :root:not([data-theme]) .card-lit {
+    background: var(--card-field);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Outer 24px with 8px of inset leaves a 16px inner corner. 24 is only used here. */
+.card-shell {
+  border-radius: 24px;
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-enter > * {
+  animation: card-rise 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.card-enter > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.card-enter > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.line-arrow {
+  transition:
+    color 0.15s ease,
+    filter 0.15s ease,
+    transform 0.15s ease;
+}
+
+.line-arrow:hover {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold-200) 70%, transparent));
+}
+
+[data-theme="dark"] .line-arrow:hover {
+  color: #fff;
+}

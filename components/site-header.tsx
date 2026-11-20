@@ -5,6 +5,7 @@ import type { Dispatch, ReactElement, SetStateAction } from "react";
 
 import { HeaderChrome } from "@/components/header-chrome";
 import type { CatalogCategory } from "@/lib/catalog-types";
+import { reducedMotionQuery } from "@/lib/motion";
 import type { SiteOrigins } from "@/lib/origins";
 
 const HIDE_ARM_PX = 96;
@@ -32,7 +33,7 @@ function latchBoolean(setter: Dispatch<SetStateAction<boolean>>, next: boolean):
 }
 
 function attachHeaderScroll(setHidden: Dispatch<SetStateAction<boolean>>): () => void {
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = reducedMotionQuery();
   const state = { lastY: window.scrollY, accumulated: 0, ticking: false };
 
   function syncFromScroll(): void {

@@ -44,7 +44,7 @@ export const LEGAL_ITEMS: readonly NavItem[] = [
   { href: "/privacy", label: "Privacidad y habeas data" },
 ];
 
-const LIVE_EXACT_PATHS = new Set(["/", "/products", "/search"]);
+const LIVE_EXACT_PATHS = new Set(["/", "/products", "/search", "/cart"]);
 
 /** Viewport prefetch only for routes that exist. Missing pages would download a 404. */
 export function shouldPrefetch(href: string): boolean {

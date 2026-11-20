@@ -10,7 +10,6 @@ const ZAZ_LINK_CLASSES =
   "transition-opacity duration-micro hover:opacity-80 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-/** Bottom-right maker credit on chrome. The logo is the link to Zaz. */
 export function FooterCredit(): ReactElement {
   return (
     <p className="flex items-center justify-end gap-1 text-xs text-neutral-300">

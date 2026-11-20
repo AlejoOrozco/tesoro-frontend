@@ -1,29 +1,29 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactElement } from "react";
 
-import { productAssets } from "@/assets/products";
 import { DiscountDiamond } from "@/components/discount-diamond";
 import { ProductPrice } from "@/components/product-price";
+import { RemotePhoto } from "@/components/remote-photo";
 import { discountPercent } from "@/lib/money";
 import type { CatalogCard } from "@/lib/catalog-types";
 
-/** Landing photo stands in until catalog image URLs are shown. */
 export function CatalogCardView({ product }: { readonly product: CatalogCard }): ReactElement {
   const listPrice = product.compareAtPrice ?? product.price;
   const percent = discountPercent(listPrice, product.price);
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="flex h-full flex-col gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="card-shell card-lit card-lift card-enter gold-rim flex h-full flex-col gap-4 overflow-hidden p-2 backdrop-blur-[14px] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
-      <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-sm bg-background">
-        <Image src={productAssets.powerBank.src} alt="" sizes="(min-width: 1024px) 12rem, 30vw" className="h-[75%] w-[75%] object-contain" />
+      <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg">
+        <RemotePhoto url={product.image?.url ?? null} alt={product.image?.altText ?? ""} className="h-[75%] w-[75%] object-contain" />
         <DiscountDiamond percent={percent} />
       </div>
-      <h2 className="card-title line-clamp-2 text-xs font-medium">{product.name}</h2>
-      <ProductPrice listPrice={listPrice} price={product.price} />
-      {product.inStock ? null : <p className="text-xs text-muted">Agotado</p>}
+      <h2 className="card-title line-clamp-2 px-4 text-base font-bold leading-5">{product.name}</h2>
+      <div className="flex flex-col gap-2 px-4 pb-4">
+        <ProductPrice listPrice={listPrice} price={product.price} />
+        {product.inStock ? null : <p className="text-xs text-muted">Agotado</p>}
+      </div>
     </Link>
   );
 }

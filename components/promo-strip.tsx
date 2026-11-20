@@ -1,6 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
 
-/** Shared gold/navy promo strip: rail title scale, compact copy, action on the right. */
 export function PromoStrip({
   className,
   title,

@@ -1,0 +1,110 @@
+/*
+ * Lit from above. Two of the four shadows are light: a top edge highlight
+ * and a soft glow in the button's own color. Press flips the gradient and
+ * drops the highlight.
+ */
+.btn-lit {
+  transition:
+    box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-lit:active {
+  transform: translateY(1px);
+}
+
+.btn-lit-primary {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, white 32%, var(--action-primary)),
+    var(--action-primary) 58%,
+    color-mix(in srgb, var(--gold-500) 42%, var(--action-primary))
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 72%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--gold-800) 42%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.28),
+    0 8px 18px -6px color-mix(in srgb, var(--gold-400) 80%, transparent);
+}
+
+.btn-lit-primary:hover {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, white 28%, var(--action-primary-hover)),
+    var(--action-primary-hover) 55%,
+    color-mix(in srgb, var(--gold-500) 48%, var(--action-primary-hover))
+  );
+}
+
+.btn-lit-primary:active {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--gold-600) 50%, var(--action-primary-active)),
+    var(--action-primary-active) 48%,
+    color-mix(in srgb, white 28%, var(--action-primary))
+  );
+  box-shadow:
+    inset 0 2px 3px color-mix(in srgb, var(--gold-900) 38%, transparent),
+    0 1px 1px rgb(0 0 0 / 0.22);
+}
+
+.btn-lit-secondary {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, white 28%, var(--surface)),
+    var(--surface) 52%,
+    color-mix(in srgb, black 14%, var(--surface))
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 70%, transparent),
+    inset 0 -1px 0 rgb(0 0 0 / 0.22),
+    0 1px 2px rgb(0 0 0 / 0.22),
+    0 8px 18px -6px color-mix(in srgb, var(--surface) 55%, black);
+}
+
+.btn-lit-secondary:hover {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, white 40%, var(--surface)),
+    var(--surface) 50%,
+    color-mix(in srgb, black 18%, var(--surface))
+  );
+}
+
+.btn-lit-secondary:active {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, black 16%, var(--surface)),
+    var(--surface) 46%,
+    color-mix(in srgb, white 22%, var(--surface))
+  );
+  box-shadow:
+    inset 0 2px 3px rgb(0 0 0 / 0.22),
+    0 1px 1px rgb(0 0 0 / 0.18);
+}
+
+.btn-lit:disabled {
+  background-image: none;
+  background-color: var(--neutral-200);
+  box-shadow: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-lit,
+  .btn-lit:active,
+  .card-lit,
+  .card-lit:hover,
+  .card-lift,
+  .card-lift:hover,
+  .card-action,
+  .card-action:active {
+    transition: none;
+    transform: none;
+    scale: none;
+  }
+
+  .card-enter > * {
+    animation: none;
+  }
+}

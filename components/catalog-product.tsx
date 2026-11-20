@@ -1,13 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import type { ReactElement } from "react";
 
-import { productAssets } from "@/assets/products";
+import { AddToCart } from "@/components/add-to-cart";
 import { ProductPrice } from "@/components/product-price";
+import { RemotePhoto } from "@/components/remote-photo";
 import { imagesForColor } from "@/lib/catalog-images";
 import type { CatalogProduct, CatalogVariant } from "@/lib/catalog-types";
+import { stockCopy } from "@/lib/stock-copy";
 import { Heading, Text } from "@/components/typography";
 
 const SWATCH_HEX = /^#[0-9A-Fa-f]{6}$/;
@@ -15,12 +16,6 @@ const SWATCH_HEX = /^#[0-9A-Fa-f]{6}$/;
 function defaultVariant(variants: readonly CatalogVariant[]): CatalogVariant | null {
   if (variants.length === 0) return null;
   return variants.find((variant) => variant.isDefault) ?? variants[0];
-}
-
-function stockLabel(stock: number): string {
-  if (stock <= 0) return "Agotado";
-  if (stock === 1) return "1 disponible";
-  return `${stock} disponibles`;
 }
 
 function ColorPicker({
@@ -60,7 +55,6 @@ function ColorPicker({
   );
 }
 
-/** Landing photo stands in until catalog image URLs are shown. Color still changes price and stock. */
 export function CatalogProductView({ product }: { readonly product: CatalogProduct }): ReactElement {
   const initial = defaultVariant(product.variants);
   const [selectedId, setSelectedId] = useState(initial?.id ?? "");
@@ -68,15 +62,15 @@ export function CatalogProductView({ product }: { readonly product: CatalogProdu
   const price = selected?.price ?? product.price;
   const compareAt = selected?.compareAtPrice ?? product.compareAtPrice;
   const photos = selected === null ? product.images : imagesForColor(product.images, selected.id);
+  const photo = photos[0] ?? null;
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-sm bg-background">
-        <Image
-          key={photos.map((photo) => photo.id).join("-") || "placeholder"}
-          src={productAssets.powerBank.src}
-          alt=""
-          sizes="(min-width: 1024px) 32rem, 90vw"
+        <RemotePhoto
+          key={photo?.id ?? "none"}
+          url={photo?.url ?? null}
+          alt={photo?.altText ?? ""}
           className="h-full w-full object-contain p-8"
         />
       </div>
@@ -84,8 +78,9 @@ export function CatalogProductView({ product }: { readonly product: CatalogProdu
         <p className="text-sm text-muted">{product.brand}</p>
         <Heading level={1}>{product.name}</Heading>
         <ProductPrice listPrice={compareAt ?? price} price={price} />
-        <p className="text-sm">{selected === null ? null : stockLabel(selected.stock)}</p>
+        <p className="text-sm">{selected === null ? null : stockCopy(selected.stock)}</p>
         {selected === null ? null : <ColorPicker variants={product.variants} selectedId={selected.id} onSelect={setSelectedId} />}
+        {selected === null ? null : <AddToCart key={selected.id} variant={selected} />}
         <Text>{product.shortDescription}</Text>
         <Text>{product.description}</Text>
         <p className="text-sm text-muted">

@@ -1,0 +1,108 @@
+@keyframes hero-segment-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-track {
+  background-color: color-mix(in srgb, var(--gold-200) 22%, transparent);
+}
+
+.hero-segment-fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background-color: var(--gold-200);
+  border-radius: inherit;
+}
+
+.hero-segment-fill.is-done {
+  transform: scaleX(1);
+  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hero-segment-fill.is-todo {
+  transform: scaleX(0);
+  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hero-segment-fill.is-active {
+  animation-name: hero-segment-fill;
+  animation-duration: 5s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  transition: none;
+}
+
+.hero-segment-fill.is-paused {
+  animation-play-state: paused;
+}
+
+.hero-progress-dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--gold-200) 38%, transparent);
+  transition:
+    transform 0.28s cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hero-progress-dot.is-reached {
+  background-color: var(--gold-200);
+}
+
+.hero-progress-dot.is-current {
+  transform: scale(1.25);
+  background-color: var(--gold-200);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-200) 28%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-segment-fill.is-active {
+    animation: none;
+    transform: scaleX(0);
+  }
+
+  .hero-progress-dot {
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+}
+
+/*
+ * Mercado-style bridge: continue the active banner's sampled bottom-edge
+ * color, then dissolve it into the page behind the category cards. This is a
+ * controlled gradient, not a blurred copy of the image, so artwork and bright
+ * details cannot leak into the page.
+ */
+.hero-cover {
+  --hero-edge: #020f22;
+  isolation: isolate;
+}
+
+.hero-cover::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  height: clamp(5rem, 8vw, 7rem);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--hero-edge) 0%,
+    color-mix(in srgb, var(--hero-edge) 72%, transparent) 38%,
+    color-mix(in srgb, var(--hero-edge) 28%, transparent) 72%,
+    transparent 100%
+  );
+}

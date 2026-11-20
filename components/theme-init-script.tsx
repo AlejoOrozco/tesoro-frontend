@@ -1,4 +1,3 @@
-import Script from "next/script";
 import type { ReactElement } from "react";
 
 import { THEME_STORAGE_KEY } from "@/lib/theme";
@@ -20,9 +19,5 @@ const themeInitCode = `(function () {
 })();`;
 
 export function ThemeInitScript(): ReactElement {
-  return (
-    <Script id="tesoro-theme-init" strategy="beforeInteractive">
-      {themeInitCode}
-    </Script>
-  );
+  return <script id="tesoro-theme-init" dangerouslySetInnerHTML={{ __html: themeInitCode }} />;
 }

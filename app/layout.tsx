@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import type { ReactElement } from "react";
 
+import { CookieNoticeGate } from "@/components/cookie-notice-gate";
 import { PageIntro } from "@/components/page-intro";
 import { SkipToContent } from "@/components/skip-to-content";
 import { ThemeInitScript } from "@/components/theme-init-script";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">): ReactElement
             <SkipToContent />
             {children}
           </PageIntro>
+          <CookieNoticeGate />
         </ThemeProvider>
       </body>
     </html>

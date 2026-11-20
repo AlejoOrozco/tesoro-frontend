@@ -1,0 +1,139 @@
+.gold-rim {
+  position: relative;
+}
+
+.gold-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    #fff6d0 0%,
+    var(--gold-200) 28%,
+    var(--gold-700) 58%,
+    var(--gold-300) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.discount-diamond {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  z-index: 3;
+  display: grid;
+  width: 2.375rem;
+  aspect-ratio: 140 / 108;
+  pointer-events: none;
+}
+
+.discount-diamond-shape,
+.discount-diamond-label {
+  grid-area: 1 / 1;
+}
+
+.discount-diamond-shape {
+  width: 100%;
+  height: 100%;
+  fill: var(--chrome);
+  stroke: var(--chrome);
+}
+
+.discount-diamond-shape path {
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.discount-diamond-label {
+  align-self: center;
+  justify-self: center;
+  transform: translateY(-0.2rem);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--chrome-text);
+}
+
+.card-title {
+  color: var(--navy-900);
+}
+
+.card-meta {
+  color: color-mix(in srgb, var(--text-muted) 65%, transparent);
+}
+
+.product-sale,
+.card-action {
+  color: var(--gold-700);
+}
+
+.card-action {
+  border-color: var(--gold-700);
+  transition:
+    scale 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-action:hover {
+  color: var(--gold-600);
+  border-color: var(--gold-600);
+}
+
+[data-theme="dark"] .card-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .product-sale,
+[data-theme="dark"] .card-action {
+  color: var(--gold-200);
+}
+
+[data-theme="dark"] .card-action {
+  border-color: var(--gold-200);
+}
+
+[data-theme="dark"] .card-action:hover {
+  color: var(--gold-100);
+  border-color: var(--gold-100);
+}
+
+[data-theme="dark"] .discount-diamond-shape {
+  fill: var(--gold-200);
+  stroke: var(--gold-200);
+}
+
+[data-theme="dark"] .discount-diamond-label {
+  color: var(--navy-900);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .product-sale {
+    color: var(--gold-200);
+  }
+
+  :root:not([data-theme]) .card-title {
+    color: inherit;
+  }
+
+  :root:not([data-theme]) .discount-diamond-shape {
+    fill: var(--gold-200);
+    stroke: var(--gold-200);
+  }
+
+  :root:not([data-theme]) .discount-diamond-label {
+    color: var(--navy-900);
+  }
+}

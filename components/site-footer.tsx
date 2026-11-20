@@ -82,7 +82,7 @@ export function SiteFooter(): ReactElement {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="footer-float bg-chrome text-chrome-foreground">
+    <footer className="footer-float text-chrome-foreground">
       <Container className="pt-16 pb-8 sm:pt-20">
         <div className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
           <div className="flex flex-col gap-6">

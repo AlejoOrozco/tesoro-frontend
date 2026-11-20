@@ -3,19 +3,44 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
 
+import { useCart } from "@/components/cart-provider";
 import { HEADER_ICON_BUTTON_CLASSES, HEADER_ICON_GLYPH_CLASSES } from "@/components/header-icon-styles";
 import { CartIcon, UserIcon } from "@/components/icons";
+import { cartUnitCount } from "@/lib/cart-parse";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useVisitorSession } from "@/components/use-visitor-session";
-import { ACCOUNT_ICON_BY_ID } from "@/lib/navigation";
+import { ACCOUNT_ICON_BY_ID, shouldPrefetch } from "@/lib/navigation";
 import type { SiteOrigins } from "@/lib/origins";
 import type { VisitorSession } from "@/lib/visitor-session";
 
+function cartLinkLabel(count: number): string | undefined {
+  if (count < 1) return undefined;
+  if (count === 1) return "Carrito, 1 producto";
+  return `Carrito, ${count} productos`;
+}
+
 function CartLink(): ReactElement {
   const item = ACCOUNT_ICON_BY_ID.cart;
+  const cart = useCart();
+  const count = cart.status === "ready" ? cartUnitCount(cart.items) : 0;
   return (
-    <Link href={item.href} prefetch={false} className={HEADER_ICON_BUTTON_CLASSES}>
-      <CartIcon className={HEADER_ICON_GLYPH_CLASSES} />
+    <Link
+      href={item.href}
+      prefetch={shouldPrefetch(item.href) ? undefined : false}
+      aria-label={cartLinkLabel(count)}
+      className={HEADER_ICON_BUTTON_CLASSES}
+    >
+      <span className="relative">
+        <CartIcon className={HEADER_ICON_GLYPH_CLASSES} />
+        {count > 0 ? (
+          <span
+            aria-hidden="true"
+            className="absolute -top-2 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-4 text-primary-foreground"
+          >
+            {count > 99 ? "99+" : count}
+          </span>
+        ) : null}
+      </span>
       {item.label}
     </Link>
   );

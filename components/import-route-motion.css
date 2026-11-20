@@ -1,0 +1,44 @@
+@keyframes import-travel {
+  from {
+    transform: translate3d(-9rem, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(100cqi + 8rem), 0, 0);
+  }
+}
+
+@keyframes import-waves {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-8rem, 0, 0);
+  }
+}
+
+@keyframes import-waves-back {
+  from {
+    transform: translate3d(-8rem, 3px, 0);
+  }
+  to {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+@keyframes import-float-plane {
+  from {
+    transform: translate3d(0, -1.5px, 0) rotate(-1.4deg);
+  }
+  to {
+    transform: translate3d(0, 1.5px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes import-float-ship {
+  from {
+    transform: translate3d(0, -1px, 0) rotate(-1.5deg);
+  }
+  to {
+    transform: translate3d(0, 1.5px, 0) rotate(1.5deg);
+  }
+}

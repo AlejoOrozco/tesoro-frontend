@@ -38,7 +38,6 @@ function FooterSocial(): ReactElement {
   );
 }
 
-/** Stacked gold lockup with wordmark, plus TikTok and Instagram. */
 export function FooterBrand(): ReactElement {
   return (
     <div className="flex w-fit flex-col items-center gap-4">

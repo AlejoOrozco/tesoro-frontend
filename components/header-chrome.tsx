@@ -10,7 +10,6 @@ import { SiteSearch } from "@/components/site-search";
 import type { CatalogCategory } from "@/lib/catalog-types";
 import type { SiteOrigins } from "@/lib/origins";
 
-/** Search stays 42rem; logo and icons inset a little toward it. */
 export function HeaderChrome({
   isHidden,
   origins,

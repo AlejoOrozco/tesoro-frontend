@@ -1,0 +1,63 @@
+.rail-card {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--chrome) 10%, transparent),
+    0 6px 16px color-mix(in srgb, var(--chrome) 14%, transparent);
+}
+
+/* Cards are a little too wide to fit a whole row, so the last one peeks. The peeking card masks itself. */
+.rail-frame {
+  --rail-card: calc((100% - 0.75rem) / 1.45);
+  pointer-events: none;
+}
+
+/*
+ * A full 64px lets the largest hover shadow finish fading before the scroller
+ * clips it. The matching negative margin keeps the section's layout unchanged.
+ * The empty strip must not take clicks — "Ver todas" sits in it.
+ */
+.rail-fade {
+  overflow-y: hidden;
+  margin-block: -4rem;
+  padding-block: 4rem;
+  pointer-events: none;
+}
+
+.rail-fade > li {
+  pointer-events: auto;
+}
+
+@media (min-width: 40rem) {
+  .rail-frame {
+    --rail-card: calc((100% - 1.5rem) / 2.4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .rail-frame {
+    --rail-card: calc((100% - 3.75rem) / 5.5);
+  }
+}
+
+/* Cheap frost for landing cards. A plain blur, not the SVG glass filter. */
+.rail-frost {
+  background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Gold rim, drawn as a line under a title that fades out to the right. */
+.title-fade {
+  display: block;
+  width: 14rem;
+  max-width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #fff6d0 0%, var(--gold-200) 24%, var(--gold-700) 58%, transparent 100%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .rail-frost {
+    background-color: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

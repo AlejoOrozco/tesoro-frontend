@@ -6,7 +6,6 @@ import { PromoStrip } from "@/components/promo-strip";
 
 const IMPORT_WHATSAPP_MESSAGE = "Hola, quiero cotizar una importación.";
 
-/** Gold import strip — same type scale as the collection rails, with a small route loop. */
 export function ImportCallout(): ReactElement {
   return (
     <PromoStrip

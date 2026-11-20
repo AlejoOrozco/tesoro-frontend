@@ -48,7 +48,10 @@ function SegmentFill({
 }): ReactElement {
   const fillRef = useRef<HTMLSpanElement>(null);
   const onElapsedRef = useRef(onElapsed);
-  onElapsedRef.current = onElapsed;
+
+  useLayoutEffect(() => {
+    onElapsedRef.current = onElapsed;
+  }, [onElapsed]);
 
   useLayoutEffect(() => {
     if (phase !== "active") return;

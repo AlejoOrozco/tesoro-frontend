@@ -8,7 +8,19 @@ aside.import-callout {
   overflow: hidden;
   padding-top: 2.85rem;
   padding-bottom: 5.15rem;
-  background-color: var(--gold-200);
+  /* Same richness as the logo gold — gold-300, not the pale gold-200 wash. */
+  background-color: var(--gold-300);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, white 18%, var(--gold-300)),
+    var(--gold-300) 52%,
+    color-mix(in srgb, var(--gold-600) 38%, var(--gold-300))
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 55%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--gold-800) 48%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.22),
+    0 12px 28px -8px color-mix(in srgb, var(--gold-400) 80%, transparent);
   color: var(--navy-900);
 }
 
@@ -81,8 +93,8 @@ aside.import-callout {
   overflow: hidden;
   background: linear-gradient(
     to top,
-    color-mix(in oklab, var(--navy-700) 70%, var(--gold-200)) 0%,
-    color-mix(in oklab, var(--navy-600) 34%, var(--gold-200)) 62%,
+    color-mix(in oklab, var(--navy-700) 70%, var(--gold-300)) 0%,
+    color-mix(in oklab, var(--navy-600) 34%, var(--gold-300)) 62%,
     transparent 100%
   );
 }
@@ -215,53 +227,9 @@ aside.import-callout {
 }
 
 .import-cut {
-  fill: var(--gold-200);
+  fill: var(--gold-300);
 }
 
-@keyframes import-travel {
-  from {
-    transform: translate3d(-9rem, 0, 0);
-  }
-  to {
-    transform: translate3d(calc(100cqi + 8rem), 0, 0);
-  }
-}
-
-@keyframes import-waves {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-8rem, 0, 0);
-  }
-}
-
-@keyframes import-waves-back {
-  from {
-    transform: translate3d(-8rem, 3px, 0);
-  }
-  to {
-    transform: translate3d(0, 3px, 0);
-  }
-}
-
-@keyframes import-float-plane {
-  from {
-    transform: translate3d(0, -1.5px, 0) rotate(-1.4deg);
-  }
-  to {
-    transform: translate3d(0, 1.5px, 0) rotate(1.4deg);
-  }
-}
-
-@keyframes import-float-ship {
-  from {
-    transform: translate3d(0, -1px, 0) rotate(-1.5deg);
-  }
-  to {
-    transform: translate3d(0, 1.5px, 0) rotate(1.5deg);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .import-plane,

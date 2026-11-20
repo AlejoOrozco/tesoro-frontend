@@ -1,400 +1,55 @@
 @import "tailwindcss";
 /* Generated design tokens (scales, role mapping, @theme). Regenerate: pnpm tokens */
 @import "./styles/tokens.css";
+@import "./styles/hero.css";
+@import "./styles/chrome.css";
+@import "./styles/rails.css";
+@import "./styles/cards.css";
+@import "./styles/buttons.css";
+@import "./styles/product-cards.css";
 
 :root {
   /* Logo 64px + location 44px + pt-2 + 1px border. Border stays in the box so the bar does not jump height. */
   --header-offset: 7.3125rem;
-}
 
-@keyframes hero-segment-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.hero-progress-track {
-  background-color: color-mix(in srgb, var(--gold-200) 22%, transparent);
-}
-
-.hero-segment-fill {
-  position: absolute;
-  inset: 0;
-  transform: scaleX(0);
-  transform-origin: left center;
-  background-color: var(--gold-200);
-  border-radius: inherit;
-}
-
-.hero-segment-fill.is-done {
-  transform: scaleX(1);
-  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.hero-segment-fill.is-todo {
-  transform: scaleX(0);
-  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.hero-segment-fill.is-active {
-  animation-name: hero-segment-fill;
-  animation-duration: 5s;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-  transition: none;
-}
-
-.hero-segment-fill.is-paused {
-  animation-play-state: paused;
-}
-
-.hero-progress-dot {
-  display: block;
-  width: 4px;
-  height: 4px;
-  border-radius: 9999px;
-  background-color: color-mix(in srgb, var(--gold-200) 38%, transparent);
-  transition:
-    transform 0.28s cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.hero-progress-dot.is-reached {
-  background-color: var(--gold-200);
-}
-
-.hero-progress-dot.is-current {
-  transform: scale(1.25);
-  background-color: var(--gold-200);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-200) 28%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-segment-fill.is-active {
-    animation: none;
-    transform: scaleX(0);
-  }
-
-  .hero-progress-dot {
-    transition:
-      background-color 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-
-  .hero-ending-glow {
-    transition: none;
-  }
+  /*
+   * www ↔ app auth continuity (docs/design/WWW_VISUAL_CONTINUITY.md).
+   * Hex values match the app login field and glass recipe exactly.
+   */
+  --auth-field: #040c1c;
+  /* Header and footer fill. Glass and shadow stay as they are. */
+  --bar: #0c1635;
+  /* Lighter than the field. Sampled from the card swatch: rgb(10, 18, 39). */
+  --card-field: #0c1635;
+  --auth-glass-top: rgba(7, 13, 26, 0.72);
+  --auth-glass-bottom: rgba(4, 12, 28, 0.82);
+  --auth-input: rgba(11, 25, 56, 0.45);
+  --auth-border: rgba(245, 245, 245, 0.14);
+  --auth-input-border: rgba(245, 245, 245, 0.18);
+  --auth-shadow: rgba(2, 8, 28, 0.45);
+  --auth-blur: 14px;
+  --ink-on-gold: #0b1938;
 }
 
 /*
- * Image color → page, behind the category cards, across their top half.
- * --hero-fade is the slide's own color. The falloff uses the whole half
- * so the change stays gradual, including into a light page.
+ * Decorative overflow (hero wash, rail arrows, the page diamond) must not
+ * open a sideways scroll. Hidden on both elements: clip on the root still
+ * lets the scaled hero wash move the scroll position.
  */
-@property --hero-fade {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: oklch(0.2214 0.0634 263.74);
+html,
+body {
+  overflow-x: hidden;
 }
 
-.hero-ending-glow {
-  /* Half of one 7:4 card, plus the 1rem the cards sit below the image. */
-  height: calc((100vw - 2rem) * 2 / 7 + 1rem);
-  --hero-fade-mask: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgb(0 0 0 / 88%) 18%,
-    rgb(0 0 0 / 68%) 36%,
-    rgb(0 0 0 / 46%) 54%,
-    rgb(0 0 0 / 26%) 72%,
-    rgb(0 0 0 / 10%) 88%,
-    transparent 100%
-  );
-  background-color: var(--hero-fade);
-  transition: --hero-fade 1.6s ease;
-  -webkit-mask-image: var(--hero-fade-mask);
-  mask-image: var(--hero-fade-mask);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
-@media (min-width: 40rem) {
-  .hero-ending-glow {
-    height: calc((min(100vw, 84rem) - 5rem) / 7 + 1rem);
-  }
-}
-
-@media (min-width: 64rem) {
-  .hero-ending-glow {
-    height: calc((min(100vw, 84rem) - 8rem) / 5 * 2 / 7 + 1rem);
-  }
-}
-
-/*
- * Navy glass chrome — same material on the hero and over the rest of the
- * page. Mix keeps the first-section hue; transparency + blur (Tailwind
- * `backdrop-blur-[14px]` on the header — this file’s `backdrop-filter`
- * declarations get stripped) keep it frozen, not a white sheet or a slab.
- * Named properties only — `transition: all` would fight the hide transform.
- */
-.header-bar {
-  position: fixed;
-  inset-inline: 0;
-  top: 0;
-  z-index: 50;
-  color: var(--chrome-text);
-  background: color-mix(in srgb, var(--chrome) 86%, transparent);
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
-  border-bottom: 1px solid color-mix(in srgb, var(--chrome-text) 12%, transparent);
-}
-
-.header-bar.header-hidden {
-  overflow: hidden;
-  transform: translate3d(0, -100%, 0);
-  will-change: transform;
-}
-
-.header-icon,
-.header-dept {
-  color: inherit;
-}
-
-.header-icon:hover {
-  background-color: color-mix(in srgb, currentColor 12%, transparent);
-  color: var(--gold-200);
-}
-
-.header-dept:hover {
-  color: var(--gold-200);
-}
-
-.marketing-main {
-  padding-top: var(--header-offset);
-}
-
-/* Diamond stays viewport-centered, under the cards. The file is mostly clear padding. */
-.page-diamond {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  height: min(75vh, 56rem);
-  width: auto;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  opacity: 0.6;
-  user-select: none;
-}
-
-.marketing-shell:has(#hero) .marketing-main {
-  padding-top: 0;
-}
-
-/*
- * Footer sits above the page sheet. Upward shadows (not a navy fade) make
- * the chrome read as a floating slab instead of a hard color change.
- */
-.footer-float {
-  box-shadow:
-    0 -10px 28px rgb(0 0 0 / 0.22),
-    0 -32px 72px rgb(0 0 0 / 0.18);
-}
-
-.rail-card {
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--chrome) 10%, transparent),
-    0 6px 16px color-mix(in srgb, var(--chrome) 14%, transparent);
-}
-
-.line-arrow {
-  transition:
-    color 0.15s ease,
-    filter 0.15s ease,
-    transform 0.15s ease;
-}
-
-.line-arrow:hover {
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold-200) 70%, transparent));
-}
-
-[data-theme="dark"] .line-arrow:hover {
-  color: #fff;
-}
-
-/* Close-up on the photo only. The badge and the label stay put. */
-.zoom-photo {
-  transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.group:hover .zoom-photo,
-.group:focus-visible .zoom-photo {
-  transform: scale(1.08);
-}
-
-.gold-rim {
-  position: relative;
-}
-
-.gold-rim::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  padding: 0.8px;
-  pointer-events: none;
-  background: linear-gradient(
-    160deg,
-    #fff6d0 0%,
-    var(--gold-200) 28%,
-    var(--gold-700) 58%,
-    var(--gold-300) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-}
-
-.discount-diamond {
-  position: absolute;
-  top: 0.25rem;
-  left: 0.25rem;
-  z-index: 1;
-  display: grid;
-  width: 2.375rem;
-  aspect-ratio: 140 / 108;
-  pointer-events: none;
-}
-
-.discount-diamond-shape,
-.discount-diamond-label {
-  grid-area: 1 / 1;
-}
-
-.discount-diamond-shape {
-  width: 100%;
-  height: 100%;
-  fill: var(--chrome);
-  stroke: var(--chrome);
-}
-
-.discount-diamond-shape path {
-  stroke-width: 12;
-  stroke-linejoin: round;
-}
-
-.discount-diamond-label {
-  align-self: center;
-  justify-self: center;
-  transform: translateY(-0.2rem);
-  font-size: 0.625rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--chrome-text);
-}
-
-.product-sale,
-.card-title {
-  color: var(--navy-900);
-}
-
-[data-theme="dark"] .product-sale {
-  color: var(--gold-200);
-}
-
-[data-theme="dark"] .card-title {
-  color: inherit;
-}
-
-[data-theme="dark"] .discount-diamond-shape {
-  fill: var(--gold-200);
-  stroke: var(--gold-200);
-}
-
-[data-theme="dark"] .discount-diamond-label {
-  color: var(--navy-900);
+/* After tokens/@theme so the auth field wins over navy-900 chrome. */
+html[data-theme="dark"] {
+  --background: var(--auth-field);
+  --chrome: var(--auth-field);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .product-sale {
-    color: var(--gold-200);
-  }
-
-  :root:not([data-theme]) .card-title {
-    color: inherit;
-  }
-
-  :root:not([data-theme]) .discount-diamond-shape {
-    fill: var(--gold-200);
-    stroke: var(--gold-200);
-  }
-
-  :root:not([data-theme]) .discount-diamond-label {
-    color: var(--navy-900);
-  }
-}
-
-/* Cheap frost for landing cards. A plain blur, not the SVG glass filter. */
-.rail-frost {
-  background-color: color-mix(in srgb, var(--surface) 72%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-/* Gold rim, drawn as a line under a title that fades out to the right. */
-.title-fade {
-  display: block;
-  width: 14rem;
-  max-width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, #fff6d0 0%, var(--gold-200) 24%, var(--gold-700) 58%, transparent 100%);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .rail-frost {
-    background-color: var(--surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zoom-photo {
-    transition: none;
-  }
-
-  .group:hover .zoom-photo,
-  .group:focus-visible .zoom-photo {
-    transform: none;
-  }
-
-  .header-bar {
-    transition: none;
-  }
-
-  .header-bar.header-hidden {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .header-bar {
-    background: var(--chrome);
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header-bar {
-    background: var(--chrome);
+  html:not([data-theme]) {
+    --background: var(--auth-field);
+    --chrome: var(--auth-field);
   }
 }

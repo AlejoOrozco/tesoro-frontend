@@ -1,24 +1,9 @@
 import type { CatalogCard, CatalogCategory, CatalogImage, CatalogPhoto, CatalogProduct, CatalogVariant } from "@/lib/catalog-types";
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-function readString(record: Record<string, unknown>, key: string): string | null {
-  const value = record[key];
-  if (typeof value !== "string" || value.length === 0) return null;
-  return value;
-}
+import { isRecord, readBoolean, readString } from "@/lib/unknown-record";
 
 function readNumber(record: Record<string, unknown>, key: string): number | null {
   const value = record[key];
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
-  return value;
-}
-
-function readBoolean(record: Record<string, unknown>, key: string): boolean | null {
-  const value = record[key];
-  if (typeof value !== "boolean") return null;
   return value;
 }
 
@@ -40,7 +25,7 @@ function requireStrings(record: Record<string, unknown>, keys: readonly string[]
   return result;
 }
 
-export function parseCategory(value: unknown): CatalogCategory | null {
+function parseCategory(value: unknown): CatalogCategory | null {
   if (!isRecord(value)) return null;
   const fields = requireStrings(value, ["id", "name", "slug"]);
   if (fields === null) return null;
