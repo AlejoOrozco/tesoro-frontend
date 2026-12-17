@@ -34,7 +34,7 @@ function OfferCard({ product }: { readonly product: Product }): ReactElement {
   const image = offerImage(product);
   const percent = discountPercent(product.listPrice, product.price);
   return (
-    <article className="card-shell card-lit card-lift card-enter gold-rim flex aspect-square w-full flex-col gap-4 overflow-hidden p-2 backdrop-blur-[14px] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
+    <article className="card-lift card-enter flex aspect-square w-full flex-col gap-4 overflow-hidden p-2">
       <div className="relative min-h-0 flex-1 overflow-hidden rounded-lg">
         <Image src={image.src} alt={image.alt} fill sizes={IMAGE_SIZES} className="object-contain" />
         <DiscountDiamond percent={percent} />
@@ -100,7 +100,9 @@ export function OfferRail({ collection }: { readonly collection: ProductCollecti
     <section aria-labelledby={titleId}>
       <OfferHeading titleId={titleId} title={collection.title} />
       <div className="rail-frame relative">
-        <OfferTrack products={products} labelledBy={titleId} listRef={listRef} />
+        <div className="card-shell card-lit gold-rim pointer-events-auto p-3 backdrop-blur-[14px] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none sm:p-4">
+          <OfferTrack products={products} labelledBy={titleId} listRef={listRef} />
+        </div>
         <RailArrow
           direction="prev"
           disabled={!ends.canPrev}
