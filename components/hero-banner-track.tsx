@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactElement, TransitionEvent } from "react";
+import type { CSSProperties, ReactElement, TransitionEvent } from "react";
 
 import { HERO_SLIDES, type HeroSlide } from "@/assets/hero";
 import { HERO_TRACK } from "@/components/hero-banner-loop";
@@ -25,9 +25,8 @@ export function BannerArrow({
         event.currentTarget.blur();
       }}
       className={[
-        "absolute top-1/2 z-10 -translate-y-1/2",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-        isPrev ? "left-4 sm:left-8" : "right-4 sm:right-8",
+        "hero-arrow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        isPrev ? "hero-arrow-prev" : "hero-arrow-next",
       ].join(" ")}
     >
       <span className={["line-arrow inline-flex size-11 items-center justify-center text-chrome-foreground", "active:scale-[0.97]"].join(" ")}>
@@ -35,6 +34,10 @@ export function BannerArrow({
       </span>
     </button>
   );
+}
+
+interface HeroFocusStyle extends CSSProperties {
+  readonly "--hero-focus": string;
 }
 
 function HeroFrame({
@@ -46,8 +49,9 @@ function HeroFrame({
   readonly isActive: boolean;
   readonly preload: boolean;
 }): ReactElement {
+  const focusStyle: HeroFocusStyle = { "--hero-focus": slide.mobileFocus };
   return (
-    <div className="relative h-full min-w-full shrink-0 basis-full" aria-hidden={!isActive} inert={!isActive}>
+    <div className="relative h-full min-w-full shrink-0 basis-full" aria-hidden={!isActive} inert={!isActive} style={focusStyle}>
       <Image
         src={slide.image}
         alt={isActive ? slide.alt : ""}
@@ -72,7 +76,7 @@ export function HeroTrack({
 }): ReactElement {
   const motion = animate ? "transition-transform duration-standard ease-out motion-reduce:transition-none" : "";
   return (
-    <div className="hero-track relative aspect-[96/25] w-full overflow-hidden">
+    <div className="hero-track relative w-full overflow-hidden">
       <div
         className={["flex h-full w-full", motion].filter(Boolean).join(" ")}
         style={{ transform: `translateX(-${visual * 100}%)` }}

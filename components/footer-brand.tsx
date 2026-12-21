@@ -41,7 +41,7 @@ function FooterSocial(): ReactElement {
 export function FooterBrand(): ReactElement {
   return (
     <div className="flex w-fit flex-col items-center gap-4">
-      <span className="relative block h-32 w-40 overflow-hidden sm:h-36 sm:w-44">
+      <span className="relative block h-24 w-32 overflow-hidden sm:h-32 sm:w-40 lg:h-36 lg:w-44">
         <Image
           src={brandAssets.logoGoldNoBackground.src}
           alt={brandAssets.logoGoldNoBackground.alt}

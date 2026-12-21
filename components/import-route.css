@@ -6,8 +6,8 @@
 aside.import-callout {
   position: relative;
   overflow: hidden;
-  padding-top: 2.85rem;
-  padding-bottom: 5.15rem;
+  padding-top: 2.5rem;
+  padding-bottom: 4.75rem;
   /* Same richness as the logo gold — gold-300, not the pale gold-200 wash. */
   background-color: var(--gold-300);
   background-image: linear-gradient(

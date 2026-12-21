@@ -39,8 +39,8 @@ function OfferCard({ product }: { readonly product: Product }): ReactElement {
         <Image src={image.src} alt={image.alt} fill sizes={IMAGE_SIZES} className="object-contain" />
         <DiscountDiamond percent={percent} />
       </div>
-      <h3 className="card-title line-clamp-2 shrink-0 px-4 text-base font-bold leading-5">{product.name}</h3>
-      <div className="flex shrink-0 items-end px-4 pb-4">
+      <h3 className="card-title line-clamp-2 shrink-0 px-2 text-sm font-bold leading-5 sm:px-4 sm:text-base">{product.name}</h3>
+      <div className="flex shrink-0 items-end px-2 pb-3 sm:px-4 sm:pb-4">
         <ProductPrice listPrice={product.listPrice} price={product.price} />
       </div>
     </article>
@@ -58,7 +58,7 @@ function OfferHeading({ titleId, title }: { readonly titleId: string; readonly t
       </div>
       <Link
         href="/products"
-        className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-foreground transition-colors duration-micro hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-foreground transition-colors duration-micro hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Ver todas
         <span aria-hidden="true">→</span>
@@ -107,13 +107,13 @@ export function OfferRail({ collection }: { readonly collection: ProductCollecti
           direction="prev"
           disabled={!ends.canPrev}
           onClick={() => scrollByPage(-1)}
-          className="left-0 -translate-x-1/2"
+          className="max-md:hidden left-1 translate-x-0 md:left-0 md:-translate-x-1/2"
         />
         <RailArrow
           direction="next"
           disabled={!ends.canNext}
           onClick={() => scrollByPage(1)}
-          className="right-0 translate-x-1/2"
+          className="max-md:hidden right-1 translate-x-0 md:right-0 md:translate-x-1/2"
         />
       </div>
     </section>

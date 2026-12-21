@@ -12,7 +12,7 @@ export function SiteSearch(): ReactElement {
       action="/search"
       method="get"
       role="search"
-      className="flex h-10 w-full min-w-0 overflow-hidden rounded-md border border-border bg-neutral-50 text-neutral-900 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
+      className="flex h-11 w-full min-w-0 overflow-hidden rounded-md border border-border bg-neutral-50 text-neutral-900 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
     >
       <label htmlFor="site-search" className="sr-only">
         Buscar productos
@@ -23,8 +23,8 @@ export function SiteSearch(): ReactElement {
         type="search"
         enterKeyHint="search"
         autoComplete="off"
-        placeholder="Buscar productos, marcas y más..."
-        className="h-full min-w-0 flex-1 bg-transparent px-4 text-sm outline-none placeholder:text-neutral-500"
+        placeholder="Buscar productos..."
+        className="h-full min-w-0 flex-1 bg-transparent px-3 text-base outline-none placeholder:text-neutral-500 sm:px-4 sm:text-sm"
       />
       <button
         type="submit"

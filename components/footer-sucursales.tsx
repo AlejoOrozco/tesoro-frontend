@@ -5,7 +5,7 @@ import { SUCURSALES } from "@/lib/sucursales";
 
 export function FooterSucursales(): ReactElement {
   return (
-    <nav id="sucursales" aria-label="Sucursales" className="lg:justify-self-end">
+    <nav id="sucursales" aria-label="Sucursales" className="col-span-2 lg:col-span-1 lg:justify-self-end">
       <h2 className={FOOTER_HEADING_CLASSES}>Sucursales</h2>
       <ul className="mt-2">
         {SUCURSALES.map((sucursal) => (

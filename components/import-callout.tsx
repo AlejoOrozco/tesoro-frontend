@@ -24,7 +24,8 @@ export function ImportCallout(): ReactElement {
         message={IMPORT_WHATSAPP_MESSAGE}
         label="Cotiza tu importación"
         variant="secondary"
-        size="sm"
+        size="md"
+        className="w-full sm:w-auto"
       />
     </PromoStrip>
   );

@@ -89,6 +89,75 @@
   isolation: isolate;
 }
 
+.hero-track {
+  aspect-ratio: 96 / 25;
+}
+
+.hero-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.hero-stage .hero-track {
+  grid-column: 1 / -1;
+}
+
+.hero-arrow {
+  position: static;
+  justify-self: center;
+  align-self: center;
+  margin-inline: 0.25rem;
+  transform: none;
+}
+
+.hero-progress-slot {
+  display: flex;
+  justify-content: center;
+  padding-block: 0.35rem;
+}
+
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .hero-track {
+    aspect-ratio: 5 / 2;
+  }
+
+  .hero-track img {
+    object-position: var(--hero-focus, center);
+  }
+}
+
+@media (min-width: 40rem) {
+  .hero-stage {
+    display: block;
+    position: relative;
+  }
+
+  .hero-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    margin-inline: 0;
+    transform: translateY(-50%);
+  }
+
+  .hero-arrow-prev {
+    left: 2rem;
+  }
+
+  .hero-arrow-next {
+    right: 2rem;
+  }
+
+  .hero-progress-slot {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 1rem;
+    z-index: 20;
+    padding-block: 0;
+  }
+}
+
 .hero-cover::before {
   content: "";
   position: absolute;

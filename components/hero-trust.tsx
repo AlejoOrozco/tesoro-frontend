@@ -15,7 +15,7 @@ const CATEGORY_IMAGE_BY_HREF: Record<(typeof CATEGORY_ITEMS)[number]["href"], De
 
 export function HeroTrust(): ReactElement {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
       {CATEGORY_ITEMS.map((item) => {
         const image = CATEGORY_IMAGE_BY_HREF[item.href];
         return (

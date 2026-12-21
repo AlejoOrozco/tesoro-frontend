@@ -22,6 +22,19 @@ export const ACCOUNT_ICON_BY_ID: Record<AccountIconId, AccountIconItem> = {
   cart: { id: "cart", href: "/cart", label: "Carrito" },
 };
 
+export function categoryNavItems(
+  categories: readonly { readonly slug: string; readonly name: string }[],
+): readonly NavItem[] {
+  if (categories.length === 0) return CATEGORY_ITEMS;
+  return [
+    { href: "/products", label: "Todos" },
+    ...categories.map((category) => ({
+      href: `/products?category=${encodeURIComponent(category.slug)}`,
+      label: category.name,
+    })),
+  ];
+}
+
 /** Placeholder catalog groups until category pages land. */
 export const CATEGORY_ITEMS: readonly NavItem[] = [
   { href: "/category/phones", label: "Celulares y accesorios" },

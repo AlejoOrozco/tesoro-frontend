@@ -10,6 +10,7 @@
   inset-inline: 0;
   top: 0;
   z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
   color: var(--chrome-text);
   background: color-mix(in srgb, var(--bar) 86%, transparent);
   transform: translate3d(0, 0, 0);
@@ -52,6 +53,13 @@
   transform: translate(-50%, -50%);
   opacity: 0.6;
   user-select: none;
+}
+
+@media (max-width: 47.99rem) {
+  .page-diamond {
+    height: min(58vh, 28rem);
+    opacity: 0.42;
+  }
 }
 
 /* Opaque photo plate. `bg-black` is a no-op — the theme clears default color tokens. */

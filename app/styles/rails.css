@@ -6,7 +6,7 @@
 
 /* Cards are a little too wide to fit a whole row, so the last one peeks. The peeking card masks itself. */
 .rail-frame {
-  --rail-card: calc((100% - 0.75rem) / 1.45);
+  --rail-card: calc((100% - 0.75rem) / 1.35);
   pointer-events: none;
 }
 
@@ -28,13 +28,19 @@
 
 @media (min-width: 40rem) {
   .rail-frame {
-    --rail-card: calc((100% - 1.5rem) / 2.4);
+    --rail-card: calc((100% - 1.5rem) / 2.35);
   }
 }
 
 @media (min-width: 64rem) {
   .rail-frame {
     --rail-card: calc((100% - 3.75rem) / 5.5);
+  }
+}
+
+@media (min-width: 80rem) {
+  .rail-frame {
+    --rail-card: calc((100% - 4.5rem) / 5.5);
   }
 }
 

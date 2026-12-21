@@ -9,6 +9,7 @@ interface ContactCtaProps {
   readonly label: string;
   readonly variant?: ButtonVariant;
   readonly size?: ButtonSize;
+  readonly className?: string;
 }
 
 /** WhatsApp with a prefilled message when configured; /contact otherwise. */
@@ -17,9 +18,10 @@ export function ContactCta({
   label,
   variant = "secondary",
   size = "md",
+  className,
 }: ContactCtaProps): ReactElement {
   const whatsapp = whatsappUrl(message);
-  const classes = buttonClasses(variant, size);
+  const classes = buttonClasses(variant, size, className);
   if (whatsapp === null) {
     return (
       <Link href="/contact" prefetch={false} className={classes}>

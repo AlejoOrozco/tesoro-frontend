@@ -86,7 +86,7 @@ export function HeroBanner({ children }: { readonly children: ReactNode }): Reac
           style={ambientStyle(index)}
         >
           <div
-            className="relative"
+            className="hero-stage relative"
             onFocusCapture={() => setIsPaused(true)}
             onBlurCapture={(event) => {
               const nextFocus = event.relatedTarget;
@@ -96,8 +96,7 @@ export function HeroBanner({ children }: { readonly children: ReactNode }): Reac
           >
             <HeroTrack visual={visual} animate={animate} onSettle={settleTrack} />
             <BannerArrow direction="prev" onClick={() => goBy(-1)} />
-            <BannerArrow direction="next" onClick={() => goBy(1)} />
-            <div className="absolute inset-x-0 bottom-4 z-20 flex justify-center">
+            <div className="hero-progress-slot">
               <HeroBannerProgress
                 index={index}
                 labels={SLIDE_LABELS}
@@ -107,10 +106,11 @@ export function HeroBanner({ children }: { readonly children: ReactNode }): Reac
                 onSelect={goToIndex}
               />
             </div>
+            <BannerArrow direction="next" onClick={() => goBy(1)} />
           </div>
         </div>
       </div>
-      <div className="relative z-10 mt-4 sm:mt-6">{children}</div>
+      <div className="relative z-10 mt-3 sm:mt-6">{children}</div>
     </>
   );
 }

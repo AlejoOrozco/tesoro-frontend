@@ -12,7 +12,7 @@ const ZAZ_LINK_CLASSES =
 
 export function FooterCredit(): ReactElement {
   return (
-    <p className="flex items-center justify-end gap-1 text-xs text-neutral-300">
+    <p className="flex items-center justify-start gap-1 text-xs text-neutral-300 sm:justify-end">
       <span>Esta página fue creada por</span>
       <a
         href={ZAZ_HREF}
