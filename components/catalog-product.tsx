@@ -65,13 +65,13 @@ export function CatalogProductView({ product }: { readonly product: CatalogProdu
   const photo = photos[0] ?? null;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-2 md:gap-8">
       <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-sm bg-background">
         <RemotePhoto
           key={photo?.id ?? "none"}
           url={photo?.url ?? null}
           alt={photo?.altText ?? ""}
-          className="h-full w-full object-contain p-8"
+          className="h-full w-full object-contain p-4 sm:p-8"
         />
       </div>
       <div className="flex flex-col gap-4">

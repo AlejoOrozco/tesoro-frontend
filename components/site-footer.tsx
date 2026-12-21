@@ -83,9 +83,9 @@ export function SiteFooter(): ReactElement {
 
   return (
     <footer className="footer-float text-chrome-foreground">
-      <Container className="pt-16 pb-8 sm:pt-20">
-        <div className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
-          <div className="flex flex-col gap-6">
+      <Container className="pt-10 pb-[max(2rem,env(safe-area-inset-bottom))] sm:pt-16 lg:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:items-start lg:gap-x-10">
+          <div className="col-span-2 flex flex-col items-center gap-6 lg:col-span-1 lg:items-start">
             <FooterBrand />
             <FooterContact channels={channels} />
           </div>

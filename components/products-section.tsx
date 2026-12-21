@@ -8,7 +8,7 @@ import { PRODUCT_COLLECTIONS } from "@/lib/products";
 export function ProductsSection(): ReactElement {
   return (
     <Section id="productos" className="scroll-mt-[var(--header-offset)]">
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {PRODUCT_COLLECTIONS.map((collection) => (
           <Fragment key={collection.id}>
             <OfferRail collection={collection} />

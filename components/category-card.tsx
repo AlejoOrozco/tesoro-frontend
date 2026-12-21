@@ -23,7 +23,7 @@ export function CategoryCard({
         src={image.src}
         alt={image.alt}
         fill
-        sizes="(min-width: 1024px) 15rem, (min-width: 640px) 42vw, 90vw"
+        sizes="(min-width: 1024px) 15rem, (min-width: 768px) 30vw, 42vw"
         className="object-contain object-center"
       />
       <span className="sr-only">{item.label}</span>

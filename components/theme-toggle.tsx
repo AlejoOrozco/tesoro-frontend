@@ -8,7 +8,7 @@ import { MoonIcon, SunIcon } from "@/components/icons";
 type ThemeName = "light" | "dark";
 
 const BUTTON_CLASSES =
-  "header-icon inline-flex size-10 shrink-0 items-center justify-center rounded-md text-chrome-foreground outline-none " +
+  "header-icon inline-flex size-11 shrink-0 items-center justify-center rounded-md text-chrome-foreground outline-none " +
   "[&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 const NEXT_THEME_LABEL: Record<ThemeName, string> = {

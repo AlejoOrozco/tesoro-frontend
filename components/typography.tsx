@@ -3,8 +3,8 @@ import type { ComponentPropsWithoutRef, ReactElement } from "react";
 type HeadingLevel = 1 | 2;
 
 const HEADING_CLASSES: Record<HeadingLevel, string> = {
-  1: "text-4xl font-bold tracking-tight text-balance sm:text-5xl",
-  2: "text-2xl font-bold tracking-tight sm:text-3xl",
+  1: "text-[clamp(1.75rem,1.15rem+2.4vw,3rem)] font-bold tracking-tight text-balance",
+  2: "text-[clamp(1.35rem,1.1rem+1.2vw,1.875rem)] font-bold tracking-tight",
 };
 
 type HeadingProps = { readonly level: HeadingLevel } & ComponentPropsWithoutRef<"h1">;

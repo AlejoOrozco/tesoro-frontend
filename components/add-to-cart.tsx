@@ -47,8 +47,8 @@ export function AddToCart({ variant }: { readonly variant: CatalogVariant }): Re
   }
 
   return (
-    <div className="flex flex-col items-start gap-2">
-      <Button type="button" disabled={soldOut || isAdding} aria-busy={isAdding} onClick={() => void handleAdd()}>
+    <div className="flex flex-col items-stretch gap-2 sm:items-start">
+      <Button type="button" className="w-full sm:w-auto" disabled={soldOut || isAdding} aria-busy={isAdding} onClick={() => void handleAdd()}>
         {soldOut ? "Agotado" : isAdding ? "Agregando…" : "Agregar al carrito"}
       </Button>
       {message === null ? null : (

@@ -19,8 +19,8 @@ export function CatalogCardView({ product }: { readonly product: CatalogCard }):
         <RemotePhoto url={product.image?.url ?? null} alt={product.image?.altText ?? ""} className="h-[75%] w-[75%] object-contain" />
         <DiscountDiamond percent={percent} />
       </div>
-      <h2 className="card-title line-clamp-2 px-4 text-base font-bold leading-5">{product.name}</h2>
-      <div className="flex flex-col gap-2 px-4 pb-4">
+      <h2 className="card-title line-clamp-2 px-2 text-sm font-bold leading-5 sm:px-4 sm:text-base">{product.name}</h2>
+      <div className="flex flex-col gap-2 px-2 pb-3 sm:px-4 sm:pb-4">
         <ProductPrice listPrice={listPrice} price={product.price} />
         {product.inStock ? null : <p className="text-xs text-muted">Agotado</p>}
       </div>

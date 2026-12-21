@@ -9,8 +9,8 @@
 @import "./styles/product-cards.css";
 
 :root {
-  /* Logo 64px + location 44px + pt-2 + 1px border. Border stays in the box so the bar does not jump height. */
-  --header-offset: 7.3125rem;
+  /* Logo + search/location row + padding + 1px border. Safe-area keeps notches from covering the bar. */
+  --header-offset: calc(7.3125rem + env(safe-area-inset-top, 0px));
 
   /*
    * www ↔ app auth continuity (docs/design/WWW_VISUAL_CONTINUITY.md).

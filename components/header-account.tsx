@@ -27,7 +27,7 @@ function CartLink(): ReactElement {
     <Link
       href={item.href}
       prefetch={shouldPrefetch(item.href) ? undefined : false}
-      aria-label={cartLinkLabel(count)}
+      aria-label={cartLinkLabel(count) ?? item.label}
       className={HEADER_ICON_BUTTON_CLASSES}
     >
       <span className="relative">
@@ -41,7 +41,7 @@ function CartLink(): ReactElement {
           </span>
         ) : null}
       </span>
-      {item.label}
+      <span className="hidden lg:inline">{item.label}</span>
     </Link>
   );
 }
@@ -50,12 +50,18 @@ function SessionLink({ href, label }: { readonly href: string | null; readonly l
   const content = (
     <>
       <UserIcon className={HEADER_ICON_GLYPH_CLASSES} />
-      {label}
+      <span className="hidden lg:inline">{label}</span>
     </>
   );
-  if (href === null) return <span className={HEADER_ICON_BUTTON_CLASSES}>{content}</span>;
+  if (href === null) {
+    return (
+      <span className={HEADER_ICON_BUTTON_CLASSES} aria-label={label}>
+        {content}
+      </span>
+    );
+  }
   return (
-    <a href={href} className={HEADER_ICON_BUTTON_CLASSES}>
+    <a href={href} className={HEADER_ICON_BUTTON_CLASSES} aria-label={label}>
       {content}
     </a>
   );
@@ -77,9 +83,8 @@ function AccountItem({
   if (session.status === "loading") {
     return (
       <li>
-        <span className={HEADER_ICON_BUTTON_CLASSES} aria-busy="true">
+        <span className={HEADER_ICON_BUTTON_CLASSES} aria-busy="true" aria-label="Cargando sesión">
           <UserIcon className={HEADER_ICON_GLYPH_CLASSES} />
-          <span className="sr-only">Cargando sesión</span>
         </span>
       </li>
     );
@@ -98,7 +103,7 @@ export function HeaderAccountIcons({ origins }: { readonly origins: SiteOrigins 
   const session = useVisitorSession(origins.apiOrigin);
 
   return (
-    <ul className="flex items-center gap-4">
+    <ul className="flex items-center gap-1 lg:gap-4">
       <li>
         <ThemeToggle />
       </li>
